@@ -24,6 +24,9 @@ Optional:
         - excluded_column_names (optional)
         - name (required)
         - wildcard (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -51,6 +54,10 @@ EOT
       excluded_column_names = optional(set(string))
       name                  = string
       wildcard              = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {
